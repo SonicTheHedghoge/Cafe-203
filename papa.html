@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café Resto 203 Djerba | Ultimate Luxury Dining</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+    <style>
+        :root {
+            --gold: #d4af37;
+            --gold-light: #f0e68c;
+            --cream: #f9f5eb;
+            --dark: #0a0a0a;
+            --light: #ffffff;
+            --beige: #e8e1d1;
+            --shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+            --transition: all 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+            --transition-fast: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    body {
+        font-family: 'Montserrat', sans-serif;
+        background-color: var(--dark);
+        color: var(--light);
+        line-height: 1.7;
+        overflow-x: hidden;
+        cursor: none;
+    }
+    
+    /* Custom cursor */
+    #cursor {
+        width: 30px;
+        height: 30px;
+        border: 2px solid var(--gold);
+        border-radius: 50%;
+        position: fixed;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+        z-index: 9999;
+        mix-blend-mode: difference;
+        transition: width 0.3s, height 0.3s;
+    }
+    
+    #cursor-follower {
+        width: 60px;
+        height: 60px;
+        background: rgba(212, 175, 55, 0.1);
+        border-radius: 50%;
+        position: fixed;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+        z-index: 9998;
+        transition: width 0.3s, height 0.3s, background 0.3s;
+    }
+    
+    .cursor-hover {
+        width: 6px !important;
+        height: 6px !important;
+        background: var(--gold) !important;
+        border: none !important;
+    }
+    
+    .cursor-expand {
+        width: 80px !important;
+        height: 80px !important;
+        background: rgba(212, 175, 55, 0.2) !important;
+    }
+    
+    h1, h2, h3, h4, h5 {
+        font-family: 'Playfair Display', serif;
+        font-weight: 700;
+        letter-spacing: 1px;
+        line-height: 1.2;
+    }
+    
+    .container {
+        width: 90%;
+        max-width: 1400px;
+        margin: 0 auto;
+        position: relative;
+    }
+    
+    .btn {
+        display: inline-block;
+        background: linear-gradient(45deg, var(--gold), #b8860b);
+        color: var(--dark);
+        padding: 18px 45px;
+        border-radius: 0;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        font-size: 13px;
+        font-weight: 700;
+        border: none;
+        cursor: pointer;
+        transition: var(--transition-fast);
+        position: relative;
+        overflow: hidden;
+        z-index: 10;
+        box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+    }
+    
+    .btn:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(212, 175, 55, 0.4);
+    }
+    
+    .btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+        transition: 0.7s;
+        z-index: -1;
+    }
+    
+    .btn:hover::before {
+        left: 100%;
+    }
+    
+    .section {
+        padding: 150px 0;
+        position: relative;
+    }
+    
+    .section-title {
+        text-align: center;
+        margin-bottom: 100px;
+        position: relative;
+    }
+    
+    .section-title h2 {
+        font-size: 4rem;
+        position: relative;
+        display: inline-block;
+        padding-bottom: 20px;
+        background: linear-gradient(to right, var(--gold), var(--gold-light));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    
+    .section-title h2::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 150px;
+        height: 4px;
+        background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+    
+    /* Header Styles */
+    header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+        padding: 30px 0;
+        transition: var(--transition);
+        background: rgba(10, 10, 10, 0.8);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+    }
+    
+    header.scrolled {
+        padding: 20px 0;
+        background: rgba(10, 10, 10, 0.95);
+    }
+    
+    .header-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .logo {
+        font-family: 'Playfair Display', serif;
+        font-size: 32px;
+        font-weight: 800;
+        color: var(--light);
+        text-decoration: none;
+        position: relative;
+        z-index: 10;
+    }
+    
+    .logo span {
+        color: var(--gold);
+    }
+    
+    .logo::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: var(--gold);
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform 0.5s ease;
+    }
+    
+    .logo:hover::after {
+        transform: scaleX(1);
+        transform-origin: left;
+    }
+    
+    nav ul {
+        display: flex;
+        list-style: none;
+    }
+    
+    nav ul li {
+        margin-left: 40px;
+    }
+    
+    nav ul li a {
+        text-decoration: none;
+        color: var(--light);
+        font-weight: 500;
+        font-size: 16px;
+        transition: var(--transition-fast);
+        position: relative;
+        padding: 5px 0;
+        z-index: 10;
+    }
+    
+    nav ul li a::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--gold);
+        transition: var(--transition-fast);
+    }
+    
+    nav ul li a:hover {
+        color: var(--gold);
+    }
+    
+    nav ul li a:hover::after {
+        width: 100%;
+    }
+    
+    .contact-info {
+        display: flex;
+        align-items: center;
+    }
+    
+    .contact-info a {
+        color: var(--light);
+        margin-left: 25px;
+        font-size: 20px;
+        transition: var(--transition-fast);
+        position: relative;
+        z-index: 10;
+    }
+    
+    .contact-info a::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0;
+        height: 2px;
+        background: var(--gold);
+        transition: var(--transition-fast);
+    }
+    
+    .contact-info a:hover {
+        color: var(--gold);
+        transform: translateY(-3px);
+    }
+    
+    .contact-info a:hover::after {
+        width: 100%;
+    }
+    
+    .mobile-toggle {
+        display: none;
+        background: none;
+        border: none;
+        color: var(--light);
+        font-size: 1.5rem;
+        cursor: pointer;
+        z-index: 1001;
+    }
+    
+    /* Hero Section */
+    .hero {
+        min-height: 100vh;
+        padding: 120px 0;
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    #hero-canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+    }
+    
+    .hero-content {
+        max-width: 800px;
+        padding: 0 20px;
+        z-index: 2;
+    }
+    
+    .hero h1 {
+        font-size: 6rem;
+        margin-bottom: 25px;
+        line-height: 1.1;
+        text-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        background: linear-gradient(to right, var(--light), var(--gold-light));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    
+    .hero p {
+        font-size: 1.8rem;
+        margin-bottom: 40px;
+        font-weight: 300;
+        max-width: 700px;
+        line-height: 1.6;
+    }
+    
+    .hero-stats {
+        display: flex;
+        gap: 40px;
+        margin-top: 50px;
+    }
+    
+    .stat-item {
+        text-align: center;
+    }
+    
+    .stat-item h3 {
+        font-size: 3.5rem;
+        color: var(--gold);
+        margin-bottom: 5px;
+    }
+    
+    .stat-item p {
+        font-size: 1.1rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+    
+    .hero-btns {
+        display: flex;
+        gap: 25px;
+        margin-top: 50px;
+        position: relative;
+        z-index: 10;
+    }
+    
+    .btn-outline {
+        background: transparent;
+        border: 2px solid var(--gold);
+        color: var(--gold);
+        box-shadow: none;
+        z-index: 10;
+    }
+    
+    .btn-outline:hover {
+        background: var(--gold);
+        color: var(--dark);
+    }
+    
+    /* About Section */
+    .about {
+        background: linear-gradient(to bottom, #0a0a0a, #1a1a1a);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .about::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle at center, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+        z-index: 0;
+    }
+    
+    .about-content {
+        display: flex;
+        gap: 70px;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .about-text {
+        flex: 1;
+    }
+    
+    .about-text h3 {
+        font-size: 3rem;
+        margin-bottom: 30px;
+        color: var(--gold);
+    }
+    
+    .about-text p {
+        margin-bottom: 25px;
+        font-size: 1.2rem;
+        line-height: 1.9;
+    }
+    
+    .about-image {
+        flex: 1;
+        position: relative;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        height: 600px;
+    }
+    
+    .about-image::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(45deg, rgba(212, 175, 55, 0.7), rgba(10, 10, 10, 0.9));
+        z-index: 1;
+        opacity: 0.7;
+    }
+    
+    .about-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: var(--transition);
+    }
+    
+    .about-image:hover img {
+        transform: scale(1.05);
+    }
+    
+    /* Menu Section */
+    .menu {
+        background: linear-gradient(to bottom, #1a1a1a, #0a0a0a);
+        position: relative;
+    }
+    
+    .menu::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none" stroke="rgba(212, 175, 55, 0.03)" stroke-width="1"/></svg>');
+        z-index: 0;
+    }
+    
+    .menu-tabs {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 70px;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .tab-btn {
+        background: transparent;
+        border: none;
+        padding: 20px 40px;
+        font-size: 1.2rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        transition: var(--transition-fast);
+        position: relative;
+        color: rgba(255, 255, 255, 0.6);
+        z-index: 10;
+    }
+    
+    .tab-btn.active {
+        color: var(--gold);
+    }
+    
+    .tab-btn::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 3px;
+        background: var(--gold);
+        transition: var(--transition-fast);
+    }
+    
+    .tab-btn.active::after {
+        width: 100%;
+    }
+    
+    .tab-btn:hover {
+        color: var(--gold);
+    }
+    
+    .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 40px;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .menu-item {
+        background: rgba(30, 30, 30, 0.7);
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        position: relative;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(212, 175, 55, 0.1);
+    }
+    
+    .menu-item::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), transparent);
+        z-index: -1;
+        opacity: 0;
+        transition: var(--transition-fast);
+    }
+    
+    .menu-item:hover::before {
+        opacity: 1;
+    }
+    
+    .menu-item:hover {
+        transform: translateY(-15px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+    
+    .menu-img {
+        height: 250px;
+        overflow: hidden;
+        position: relative;
+    }
+    
+    .menu-img::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 50%;
+        background: linear-gradient(to top, rgba(10, 10, 10, 0.9), transparent);
+    }
+    
+    .menu-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: var(--transition);
+    }
+    
+    .menu-item:hover .menu-img img {
+        transform: scale(1.1);
+    }
+    
+    .menu-content {
+        padding: 30px;
+    }
+    
+    .menu-content h3 {
+        font-size: 1.8rem;
+        margin-bottom: 15px;
+        color: var(--gold);
+    }
+    
+    .menu-content p {
+        margin-bottom: 20px;
+        color: #bbb;
+        line-height: 1.8;
+    }
+    
+    .price {
+        color: var(--gold-light);
+        font-size: 1.5rem;
+        font-weight: 700;
+        display: flex;
+        justify-content: space-between;
+    }
+    
+    .price::after {
+        content: 'TND';
+        font-size: 1rem;
+        font-weight: 400;
+    }
+    
+    /* Testimonials */
+    .testimonials {
+        background: linear-gradient(to bottom, #0a0a0a, #1a1a1a);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .testimonials::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle at center, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+        z-index: 0;
+    }
+    
+    .testimonial-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 40px;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .testimonial-card {
+        background: rgba(30, 30, 30, 0.5);
+        backdrop-filter: blur(10px);
+        padding: 40px;
+        border-radius: 10px;
+        position: relative;
+        border: 1px solid rgba(212, 175, 55, 0.1);
+        transition: var(--transition);
+    }
+    
+    .testimonial-card:hover {
+        transform: translateY(-10px);
+        border-color: rgba(212, 175, 55, 0.3);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    }
+    
+    .testimonial-card::before {
+        content: '"';
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        font-family: 'Playfair Display', serif;
+        font-size: 8rem;
+        color: rgba(212, 175, 55, 0.1);
+        line-height: 1;
+    }
+    
+    .testimonial-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+    
+    .testimonial-img {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        overflow: hidden;
+        margin-right: 20px;
+        border: 2px solid var(--gold);
+    }
+    
+    .testimonial-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    
+    .testimonial-name h4 {
+        font-size: 1.4rem;
+        margin-bottom: 5px;
+    }
+    
+    .testimonial-name p {
+        color: var(--gold-light);
+        font-size: 1rem;
+    }
+    
+    .rating {
+        color: var(--gold);
+        margin: 20px 0;
+        font-size: 1.2rem;
+    }
+    
+    .testimonial-text {
+        font-style: italic;
+        line-height: 1.9;
+        font-size: 1.1rem;
+        position: relative;
+        z-index: 1;
+    }
+    
+    /* Contact Section */
+    .contact {
+        background: linear-gradient(to bottom, #1a1a1a, #0a0a0a);
+        position: relative;
+    }
+    
+    .contact-container {
+        display: flex;
+        gap: 70px;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .contact-info-box {
+        flex: 1;
+    }
+    
+    .contact-info-box h3 {
+        font-size: 3rem;
+        margin-bottom: 40px;
+        color: var(--gold);
+    }
+    
+    .contact-details {
+        margin-bottom: 50px;
+    }
+    
+    .contact-item {
+        display: flex;
+        margin-bottom: 35px;
+        align-items: flex-start;
+    }
+    
+    .contact-icon {
+        width: 70px;
+        height: 70px;
+        background: rgba(212, 175, 55, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 25px;
+        color: var(--gold);
+        font-size: 24px;
+        flex-shrink: 0;
+        transition: var(--transition-fast);
+    }
+    
+    .contact-item:hover .contact-icon {
+        background: var(--gold);
+        color: var(--dark);
+        transform: scale(1.1);
+    }
+    
+    .contact-text h4 {
+        font-size: 1.4rem;
+        margin-bottom: 10px;
+    }
+    
+    .contact-text p, .contact-text a {
+        color: #bbb;
+        text-decoration: none;
+        transition: var(--transition-fast);
+        font-size: 1.1rem;
+    }
+    
+    .contact-text a:hover {
+        color: var(--gold);
+    }
+    
+    .contact-form {
+        flex: 1;
+        background: rgba(30, 30, 30, 0.7);
+        padding: 50px;
+        border-radius: 10px;
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(212, 175, 55, 0.1);
+    }
+    
+    .form-group {
+        margin-bottom: 30px;
+    }
+    
+    .form-group label {
+        display: block;
+        margin-bottom: 12px;
+        font-weight: 500;
+        font-size: 1.1rem;
+    }
+    
+    .form-control {
+        width: 100%;
+        padding: 18px 20px;
+        border: 1px solid rgba(212, 175, 55, 0.3);
+        background: rgba(20, 20, 20, 0.5);
+        border-radius: 0;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 1.1rem;
+        color: var(--light);
+        transition: var(--transition-fast);
+    }
+    
+    .form-control:focus {
+        border-color: var(--gold);
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+    }
+    
+    textarea.form-control {
+        min-height: 180px;
+        resize: vertical;
+    }
+    
+    /* Footer */
+    footer {
+        background: #050505;
+        padding: 100px 0 0;
+        position: relative;
+        border-top: 1px solid rgba(212, 175, 55, 0.1);
+    }
+    
+    .footer-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 50px;
+        margin-bottom: 70px;
+    }
+    
+    .footer-col h4 {
+        font-size: 1.8rem;
+        margin-bottom: 30px;
+        position: relative;
+        padding-bottom: 15px;
+        color: var(--gold);
+    }
+    
+    .footer-col h4::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 60px;
+        height: 3px;
+        background: var(--gold);
+    }
+    
+    .footer-col p {
+        margin-bottom: 25px;
+        line-height: 1.9;
+        color: #bbb;
+    }
+    
+    .social-links {
+        display: flex;
+        gap: 20px;
+        margin-top: 30px;
+    }
+    
+    .social-links a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 50px;
+        height: 50px;
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--light);
+        border-radius: 50%;
+        transition: var(--transition-fast);
+        font-size: 1.2rem;
+        z-index: 10;
+    }
+    
+    .social-links a:hover {
+        background: var(--gold);
+        color: var(--dark);
+        transform: translateY(-5px);
+    }
+    
+    .footer-links {
+        list-style: none;
+    }
+    
+    .footer-links li {
+        margin-bottom: 20px;
+    }
+    
+    .footer-links a {
+        color: #bbb;
+        text-decoration: none;
+        transition: var(--transition-fast);
+        font-size: 1.1rem;
+        display: flex;
+        align-items: center;
+        z-index: 10;
+    }
+    
+    .footer-links a i {
+        margin-right: 10px;
+        color: var(--gold);
+        width: 20px;
+    }
+    
+    .footer-links a:hover {
+        color: var(--gold);
+        padding-left: 5px;
+    }
+    
+    .footer-bottom {
+        text-align: center;
+        padding: 30px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        font-size: 1rem;
+        color: #777;
+    }
+    
+    /* Animations */
+    @keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-20px); }
+        100% { transform: translateY(0px); }
+    }
+    
+    .floating {
+        animation: float 6s ease-in-out infinite;
+    }
+    
+    /* Mobile Menu */
+    .mobile-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        height: 100vh;
+        background: rgba(10, 10, 10, 0.95);
+        backdrop-filter: blur(10px);
+        z-index: 999;
+        padding: 100px 30px 30px;
+        transition: right 0.5s ease;
+        border-left: 1px solid rgba(212, 175, 55, 0.1);
+    }
+    
+    .mobile-menu.active {
+        right: 0;
+    }
+    
+    .mobile-menu ul {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+    }
+    
+    .mobile-menu a {
+        color: var(--light);
+        text-decoration: none;
+        font-size: 1.4rem;
+        font-weight: 500;
+        padding: 10px 0;
+        display: block;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+    }
+    
+    .close-menu {
+        position: absolute;
+        top: 30px;
+        right: 30px;
+        background: none;
+        border: none;
+        color: var(--light);
+        font-size: 2rem;
+        cursor: pointer;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 1200px) {
+        .hero h1 {
+            font-size: 5rem;
+        }
+    }
+    
+    @media (max-width: 992px) {
+        .hero h1 {
+            font-size: 4rem;
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+        }
+        
+        .about-content, .contact-container {
+            flex-direction: column;
+        }
+        
+        .about-image {
+            height: 500px;
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .hero-content {
+            text-align: center;
+        }
+        
+        .hero-stats {
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .hero-btns {
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .btn {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        
+        nav {
+            display: none;
+        }
+        
+        .mobile-toggle {
+            display: block;
+        }
+        
+        .section {
+            padding: 100px 0;
+        }
+        
+        .section-title h2 {
+            font-size: 3rem;
+        }
+        
+        .contact-info {
+            display: none; /* Hide contact icons on mobile, show in mobile menu if needed */
+        }
+    }
+    
+    @media (max-width: 576px) {
+        .hero h1 {
+            font-size: 2.5rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+        }
+        
+        .menu-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .contact-form {
+            padding: 30px;
+        }
+        
+        .hero-stats {
+            gap: 15px;
+        }
+        
+        .stat-item h3 {
+            font-size: 2.5rem;
+        }
+        
+        .stat-item p {
+            font-size: 0.9rem;
+        }
+    }
+</style></head>
+<body>
+    <!-- Custom Cursor -->
+    <div id="cursor"></div>
+    <div id="cursor-follower"></div>
+    
+<!-- Header -->
+<header id="header">
+    <div class="container header-container">
+        <a href="#" class="logo">Café <span>Resto 203</span></a>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="contact-info">
+            <a href="tel:54682024"><i class="fas fa-phone"></i></a>
+            <a href="mailto:christine.bououd@gmail.com"><i class="fas fa-envelope"></i></a>
+        </div>
+        <button class="mobile-toggle">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+</header>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu">
+    <button class="close-menu">
+        <i class="fas fa-times"></i>
+    </button>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="tel:54682024">Call Us</a></li>
+        <li><a href="mailto:christine.bououd@gmail.com">Email Us</a></li>
+    </ul>
+</div>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+    <canvas id="hero-canvas"></canvas>
+    <div class="container">
+        <div class="hero-content">
+            <h1>Exquisite Culinary Artistry</h1>
+            <p>Experience the pinnacle of Tunisian gastronomy at Café Resto 203 Djerba, where tradition meets innovation in an enchanting setting.</p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <h3>92%</h3>
+                    <p>Recommendation Rate</p>
+                </div>
+                <div class="stat-item">
+                    <h3>18+</h3>
+                    <p>Positive Reviews</p>
+                </div>
+                <div class="stat-item">
+                    <h3>24/7</h3>
+                    <p>Always Open</p>
+                </div>
+            </div>
+            <div class="hero-btns">
+                <a href="#menu" class="btn">Explore Our Menu</a>
+                <a href="#contact" class="btn btn-outline">Reserve Your Table</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="section about" id="about">
+    <div class="container">
+        <div class="section-title">
+            <h2>Our Legacy</h2>
+        </div>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Welcome to Café Resto 203 Djerba</h3>
+                <p>Nestled in the heart of Djerba's prestigious tourist zone, directly facing the iconic Hotel Isis, Café Resto 203 stands as a beacon of culinary excellence. With an extraordinary 92% recommendation rate from 18 glowing reviews, our establishment has become synonymous with unparalleled hospitality and exceptional dining experiences.</p>
+                <p>Our commitment to excellence is reflected in every detail - from the warm, welcoming atmosphere that embraces every guest to our professional service delivered by our dedicated team. We take immense pride in our consistent recognition for impeccable service and the creation of memorable moments for our patrons.</p>
+                <p>As a testament to our dedication, we remain open 24 hours a day, ensuring that the exquisite flavors of Tunisia are always available to those who seek them. Whether you're visiting for a romantic dinner, family celebration, or business meeting, Café Resto 203 provides the perfect backdrop with our elegant ambiance and meticulous attention to detail.</p>
+            </div>
+            <div class="about-image floating">
+                <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Café Resto 203 Interior">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Menu Section -->
+<section class="section menu" id="menu">
+    <div class="container">
+        <div class="section-title">
+            <h2>Exquisite Culinary Offerings</h2>
+        </div>
+        <div class="menu-tabs">
+            <button class="tab-btn active">Appetizers</button>
+            <button class="tab-btn">Main Courses</button>
+            <button class="tab-btn">Desserts</button>
+            <button class="tab-btn">Beverages</button>
+        </div>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <div class="menu-img">
+                    <img src="https://images.unsplash.com/photo-1606755962773-d324e0a13086?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Brik aux Cèpes">
+                </div>
+                <div class="menu-content">
+                    <h3>Brik aux Cèpes</h3>
+                    <p>Traditional Tunisian pastry filled with wild mushrooms and egg, served with harissa aioli.</p>
+                    <div class="price">28</div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="menu-img">
+                    <img src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1171&q=80" alt="Couscous Royal">
+                </div>
+                <div class="menu-content">
+                    <h3>Couscous Royal</h3>
+                    <p>Authentic semolina with seven vegetables, lamb, merguez, and chickpeas, served with traditional harissa.</p>
+                    <div class="price">42</div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="menu-img">
+                    <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Makroudh aux Dattes">
+                </div>
+                <div class="menu-content">
+                    <h3>Makroudh aux Dattes</h3>
+                    <p>Traditional Tunisian pastry filled with dates and almonds, drizzled with honey and rose water.</p>
+                    <div class="price">18</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="section testimonials" id="testimonials">
+    <div class="container">
+        <div class="section-title">
+            <h2>Guest Experiences</h2>
+        </div>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-img">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sarah Johnson">
+                    </div>
+                    <div class="testimonial-name">
+                        <h4>Sarah Johnson</h4>
+                        <p>Paris, France</p>
+                    </div>
+                </div>
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">"Un joli cadre très agréable! The ambiance was absolutely enchanting, and the service was impeccable. Every dish was a work of art, and the flavors were beyond expectation. This is truly a hidden gem in Djerba."</p>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-img">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael Chen">
+                    </div>
+                    <div class="testimonial-name">
+                        <h4>Michael Chen</h4>
+                        <p>London, UK</p>
+                    </div>
+                </div>
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">"Service impeccable and the team was exceptional. From the moment we walked in, we felt welcomed like family. The couscous royal was the best I've ever had - authentic and perfectly seasoned."</p>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-img">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Amira Benali">
+                    </div>
+                    <div class="testimonial-name">
+                        <h4>Amira Benali</h4>
+                        <p>Tunis, Tunisia</p>
+                    </div>
+                </div>
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <p class="testimonial-text">"The welcoming atmosphere is unmatched. As a local, I can say this place captures the true essence of Tunisian hospitality. The team here is professional and genuinely cares about your experience."</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="section contact" id="contact">
+    <div class="container">
+        <div class="section-title">
+            <h2>Visit Our Sanctuary</h2>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info-box">
+                <h3>Connect With Us</h3>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Location</h4>
+                            <p>Zone touristique en face de l'hôtel Isis, Midoun, Tunisia 4116</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Phone</h4>
+                            <p><a href="tel:54682024">54 682 024</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Email</h4>
+                            <p><a href="mailto:christine.bououd@gmail.com">christine.bououd@gmail.com</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Opening Hours</h4>
+                            <p>Open 24 Hours - Always Ready to Serve You</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form">
+                <form id="reservationForm">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Date & Time</label>
+                        <input type="datetime-local" id="date" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="guests">Number of Guests</label>
+                        <select id="guests" class="form-control" required>
+                            <option value="">Select</option>
+                            <option value="1">1 Person</option>
+                            <option value="2">2 People</option>
+                            <option value="3">3 People</option>
+                            <option value="4">4 People</option>
+                            <option value="5">5 People</option>
+                            <option value="6+">6+ People</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Special Requests</label>
+                        <textarea id="message" class="form-control"></textarea>
+                    </div>
+                    <button type="submit" class="btn">Reserve Now</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>Café Resto 203</h4>
+                <p>Experience the finest Tunisian cuisine in an enchanting setting. Our restaurant combines traditional flavors with contemporary elegance for an unforgettable dining experience.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-tripadvisor"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="#about"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    <li><a href="#menu"><i class="fas fa-chevron-right"></i> Our Menu</a></li>
+                    <li><a href="#testimonials"><i class="fas fa-chevron-right"></i> Testimonials</a></li>
+                    <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Opening Hours</h4>
+                <ul class="footer-links">
+                    <li><i class="fas fa-clock"></i> Monday: 24 Hours</li>
+                    <li><i class="fas fa-clock"></i> Tuesday: 24 Hours</li>
+                    <li><i class="fas fa-clock"></i> Wednesday: 24 Hours</li>
+                    <li><i class="fas fa-clock"></i> Thursday: 24 Hours</li>
+                    <li><i class="fas fa-clock"></i> Friday: 24 Hours</li>
+                    <li><i class="fas fa-clock"></i> Saturday: 24 Hours</li>
+                    <li><i class="fas fa-clock"></i> Sunday: 24 Hours</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <ul class="footer-links">
+                    <li><i class="fas fa-map-marker-alt"></i> Zone touristique en face de l'hôtel Isis, Midoun, Tunisia 4116</li>
+                    <li><i class="fas fa-phone"></i> <a href="tel:54682024">54 682 024</a></li>
+                    <li><i class="fas fa-envelope"></i> <a href="mailto:christine.bououd@gmail.com">christine.bououd@gmail.com</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container">
+            <p>&copy; 2023 Café Resto 203 Djerba. All Rights Reserved. | Crafted with <i class="fas fa-heart" style="color: var(--gold);"></i> for Excellence</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Custom cursor
+    const cursor = document.getElementById('cursor');
+    const follower = document.getElementById('cursor-follower');
+    const links = document.querySelectorAll('a, button, .btn');
+    
+    let posX = 0, posY = 0;
+    let mouseX = 0, mouseY = 0;
+    
+    gsap.to({}, 0.016, {
+        repeat: -1,
+        onRepeat: function() {
+            posX += (mouseX - posX) / 9;
+            posY += (mouseY - posY) / 9;
+            
+            gsap.set(follower, {
+                css: {
+                    left: posX - 10,
+                    top: posY - 10
+                }
+            });
+            
+            gsap.set(cursor, {
+                css: {
+                    left: mouseX,
+                    top: mouseY
+                }
+            });
+        }
+    });
+    
+    document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+    });
+    
+    links.forEach(link => {
+        link.addEventListener('mouseenter', () => {
+            cursor.classList.add('cursor-hover');
+            follower.classList.add('cursor-expand');
+        });
+        
+        link.addEventListener('mouseleave', () => {
+            cursor.classList.remove('cursor-hover');
+            follower.classList.remove('cursor-expand');
+        });
+    });
+    
+    // Header scroll effect
+    window.addEventListener('scroll', function() {
+        const header = document.getElementById('header');
+        if (window.scrollY > 100) {
+            header.classList.add('scrolled');
+        } else {
+            header.classList.remove('scrolled');
+        }
+    });
+    
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute('href')).scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+    });
+    
+    // Mobile menu toggle
+    const mobileToggle = document.querySelector('.mobile-toggle');
+    const closeMenu = document.querySelector('.close-menu');
+    const mobileMenu = document.querySelector('.mobile-menu');
+    
+    mobileToggle.addEventListener('click', function() {
+        mobileMenu.classList.add('active');
+    });
+    
+    closeMenu.addEventListener('click', function() {
+        mobileMenu.classList.remove('active');
+    });
+    
+    // Close menu when clicking outside
+    document.addEventListener('click', function(e) {
+        if (!mobileMenu.contains(e.target) && !mobileToggle.contains(e.target) && mobileMenu.classList.contains('active')) {
+            mobileMenu.classList.remove('active');
+        }
+    });
+    
+    // Tab functionality for menu
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            // Remove active class from all buttons
+            tabBtns.forEach(b => b.classList.remove('active'));
+            // Add active class to clicked button
+            btn.classList.add('active');
+        });
+    });
+    
+    // Form submission
+    const form = document.getElementById('reservationForm');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your reservation! We will contact you shortly to confirm your booking.');
+            form.reset();
+        });
+    }
+    
+    // Three.js background for hero section
+    function initHeroCanvas() {
+        const canvas = document.getElementById('hero-canvas');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+        
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        
+        // Create particles
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particlesCount = 2000;
+        
+        const posArray = new Float32Array(particlesCount * 3);
+        const colorArray = new Float32Array(particlesCount * 3);
+        
+        for(let i = 0; i < particlesCount * 3; i++) {
+            posArray[i] = (Math.random() - 0.5) * 20;
+            colorArray[i] = Math.random();
+        }
+        
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+        particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colorArray, 3));
+        
+        // Material
+        const particlesMaterial = new THREE.PointsMaterial({
+            size: 0.1,
+            vertexColors: true,
+            transparent: true,
+            opacity: 0.8
+        });
+        
+        // Points system
+        const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+        scene.add(particlesMesh);
+        
+        camera.position.z = 5;
+        
+        // Mouse movement
+        let mouseX = 0;
+        let mouseY = 0;
+        
+        document.addEventListener('mousemove', (event) => {
+            mouseX = (event.clientX / window.innerWidth) * 2 - 1;
+            mouseY = -(event.clientY / window.innerHeight) * 2 + 1;
+        });
+        
+        // Animation
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            particlesMesh.rotation.x += 0.0005;
+            particlesMesh.rotation.y += 0.0005;
+            
+            // Move particles toward mouse
+            const positions = particlesGeometry.attributes.position.array;
+            for(let i = 0; i < particlesCount; i++) {
+                const i3 = i * 3;
+                positions[i3] += (mouseX * 5 - positions[i3]) * 0.0005;
+                positions[i3 + 1] += (mouseY * 5 - positions[i3 + 1]) * 0.0005;
+            }
+            particlesGeometry.attributes.position.needsUpdate = true;
+            
+            renderer.render(scene, camera);
+        }
+        
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+        
+        animate();
+    }
+    
+    // Initialize Three.js when page loads
+    window.addEventListener('load', initHeroCanvas);
+    
+    // GSAP animations
+    gsap.registerPlugin(ScrollTrigger);
+    
+    // Animate section titles
+    gsap.utils.toArray('.section-title').forEach(title => {
+        gsap.from(title, {
+            scrollTrigger: {
+                trigger: title,
+                start: 'top 80%'
+            },
+            y: 50,
+            opacity: 0,
+            duration: 1,
+            ease: 'power3.out'
+        });
+    });
+    
+    // Animate about content
+    gsap.from('.about-text', {
+        scrollTrigger: {
+            trigger: '.about-text',
+            start: 'top 80%'
+        },
+        x: -100,
+        opacity: 0,
+        duration: 1.2,
+        ease: 'power3.out'
+    });
+    
+    gsap.from('.about-image', {
+        scrollTrigger: {
+            trigger: '.about-image',
+            start: 'top 80%'
+        },
+        x: 100,
+        opacity: 0,
+        duration: 1.2,
+        ease: 'power3.out'
+    });
+    
+    // Animate menu items
+    gsap.utils.toArray('.menu-item').forEach((item, i) => {
+        gsap.from(item, {
+            scrollTrigger: {
+                trigger: item,
+                start: 'top 85%'
+            },
+            y: 100,
+            opacity: 0,
+            duration: 1,
+            delay: i * 0.1,
+            ease: 'power3.out'
+        });
+    });
+    
+    // Animate testimonials
+    gsap.utils.toArray('.testimonial-card').forEach((card, i) => {
+        gsap.from(card, {
+            scrollTrigger: {
+                trigger: card,
+                start: 'top 85%'
+            },
+            y: 100,
+            opacity: 0,
+            duration: 1,
+            delay: i * 0.1,
+            ease: 'power3.out'
+        });
+    });
+    
+    // Animate contact info
+    gsap.from('.contact-info-box', {
+        scrollTrigger: {
+            trigger: '.contact-info-box',
+            start: 'top 80%'
+        },
+        x: -100,
+        opacity: 0,
+        duration: 1.2,
+        ease: 'power3.out'
+    });
+    
+    gsap.from('.contact-form', {
+        scrollTrigger: {
+            trigger: '.contact-form',
+            start: 'top 80%'
+        },
+        x: 100,
+        opacity: 0,
+        duration: 1.2,
+        ease: 'power3.out'
+    });
+</script></body>
+</html>
+
